@@ -1,0 +1,44 @@
+﻿<Window x:Class="CosSeriesWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+        Title="Cos(x) – Варіант 3" Height="650" Width="1050">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Image Source="C:\Users\grish\Desktop\віка_2курс\cos.jpg" Grid.Column="0"
+               Stretch="Uniform" Margin="5"/>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="10">
+            <TextBlock Text="Початок:" Margin="0 0 10 0"/>
+            <TextBox x:Name="StartText" Width="80" Text="-9.42" Margin="0 0 20 0"/>
+
+            <TextBlock Text="Кінець:" Margin="0 0 10 0"/>
+            <TextBox x:Name="EndText" Width="80" Text="9.42" Margin="0 0 20 0"/>
+
+            <TextBlock Text="Крок:" Margin="0 0 10 0"/>
+            <TextBox x:Name="StepText" Width="80" Text="0.1" Margin="0 0 20 0"/>
+
+            <Button Content="Розрахунок" Width="120" Click="Compute_Click"/>
+        </StackPanel>
+
+        <TabControl Grid.ColumnSpan="2" Grid.Row="1">
+            <TabItem Header="Таблиця">
+                <DataGrid x:Name="GridData" AutoGenerateColumns="True"/>
+            </TabItem>
+
+            <TabItem Header="Графік">
+                <lvc:CartesianChart x:Name="Chart"/>
+            </TabItem>
+        </TabControl>
+
+    </Grid>
+</Window>
